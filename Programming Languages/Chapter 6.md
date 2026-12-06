@@ -18,7 +18,7 @@ p237 1, 2, 5, 7, 8, 10 ([[#Section 1]])
 p245 17, 18            ([[#Section 2]])
 P261 21, 23            ([[#Section 3]])
 P276 35, 37            ([[#Section 4]])
-P284 39, 40, 41        (# Section 5)
+P284 39, 40, 41        ([[#Section 5]])
 
 # Section 1
 
@@ -102,7 +102,43 @@ Since Pascal is does not have short circuit evaluation
 # Section 4
 
 ## 35. Cite two advantages of iterator objects over the use of programming conventions in a language like C.
-- 
+- Iterator objects encapsulate traversal state, eliminating the need for programmers to manually manage traversal using pointers and programming conventions
+- Multiple iterator objects can independently traverse the same collection because each maintains its own traversal state
 
 
 ## 37. Give an example in which a midtest loop results in more elegant code than does a pretest or post-test loop.
+A midtest loop is useful when a conditional needs initial processing. For example, 
+
+```
+loop
+    read(input)
+    if valid(input) then exit
+    print("Invalid input, try again")
+end loop
+```
+
+A loop may need to read input first and to be checked if it is valid before continuing.
+
+# Section 5
+## 39. Explain the difference between applicative and normal order evaluation of expressions. Under what circumstances is each desirable?
+- Applicative-order evaluation
+	- When a condition needs to be checked before entering a subroutine
+	- Desirable for clarity, efficiency, and predictable behavior
+- Normal-order evaluation
+	- Checked only when needed
+	- Can be used in short-circuit evaluation
+	- Desirable for when arguments may not be needed, can avoid unnecessary computations and runtime error
+
+## 40. What is lazy evaluation? What are promises? What is memoization?
+- Lazy evaluation
+	- An implementation of normal-order evaluation that delays evaluating an expression until its value is actually needed
+- Promises
+	- A delayed expression
+	- Uses memoization to keep track of which promises have been evaluated
+	- Memoization is the mechanism used to remember the results of previously evaluated expressions
+
+## 41. Give two reasons why lazy evaluation may be desirable.
+- Faster code
+	- Once an expression is evaluated, its result is stored and reused if needed again, preventing repeated calculations
+- Offloads necessary work
+	- Expressions are only evaluated when their values are needed. If an argument is never used, the program doesn't waste time evaluating it
