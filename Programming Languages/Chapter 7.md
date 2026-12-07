@@ -5,8 +5,8 @@ General concepts:
 -  (Types in OCaml/F#/etc. vs. Java/C#/C++/etc.)  
 
 Check Your Understanding Questions:  
-p311-312 1, 2, 8, 9 (# Section 1)
-p331 13, 17, 21, 23  (# Section 2)
+p311-312 1, 2, 8, 9 ([[#Section 1]])
+p331 13, 17, 21, 23  ([[# Section 2]])
 p342 29 (# Section 3)
 
 # Section 1
@@ -101,3 +101,84 @@ For example, the use of different types in a feature like *arrays*, is more orth
 
 Another example are *functions/methods*. This feature allows other features to be combined consistently without arbitrary restrictions
 
+# Section 2
+
+## 13. Explain the differences among strict and loose name equivalence.
+**Strict** name equivalence
+- Two types are considered equivalent only if they have the same type declaration
+*in Pascal*
+```
+type
+    Age = integer;
+    Score = integer;
+```
+Age and Score would be considered different types despite both being based on integers. They have different names and separate declarations
+
+**Loose** name equivalence
+- Two types are considered equivalent if they originate from the same type declaration
+
+*in Pascal*
+```
+type
+    Age = integer;
+
+var
+    personAge: Age;
+    testAge: Age;
+```
+Both variables use the same declared type of `Age` so they are equivalent
+
+*in Java*
+```
+class Age {
+    int value;
+}
+
+class Score {
+    int value;
+}
+```
+
+Both classes use the same field with the same type, however in Java, Age and Score in this case are different types
+
+## 17. Under what circumstances does a type conversion require a run-time check?
+A runtime check will happen when the compiler cannot determine whether the conversion is valid until a program is executing.
+
+*in Java*
+```
+Object obj = "Hello";
+
+String text = (String) obj; // Valid
+```
+In this case the object is actually a string
+
+However, in the case it is not a String
+```
+Object obj = 25;
+
+String text = (String) obj; // Runtime ClassCastException
+```
+The compiler will allow the cast because `Object` could reference a String. But Java must check the actual object's type at runtime.
+
+In this numeric conversion done in Java
+```
+double value = 10.75;
+int number = (int) value;
+```
+This doesn't require a runtime check because converting a double to an int is a defined operation.
+
+## 21. Summarize the distinction between records and tuples in ML. How do these compare to the records of languages like C and Ada?
+In Machine Language
+- Record field order does not matter. Records with the same labels and corresponding values are equivalent even if the fields appear in a different order.
+- Tuples are essentially records with numbered field names
+
+
+## 23. Why is it easier to implement assignment than comparison for records?
+
+Assignment is usually easier because a language can copy the contents of one record into another with the same type.
+
+With comparison though, the language must decide how to compare every individual field. It gets more complicated when talking about nested records, arrays, pointers, etc.
+
+# Section 3
+## 29. What is the shape of an array?
+Its dimensions and the number of elements in each dimension (its bounds)
