@@ -135,7 +135,7 @@ A loop may need to read input first and to be checked if it is valid before cont
 - Promises
 	- A delayed expression
 	- Uses memoization to keep track of which promises have been evaluated
-	- Memoization is the mechanism used to remember the results of previously evaluated expressions
+- Memoization is the mechanism used to remember the results of previously evaluated expressions
 
 ## 41. Give two reasons why lazy evaluation may be desirable.
 - Faster code
