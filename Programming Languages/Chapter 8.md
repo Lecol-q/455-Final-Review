@@ -16,7 +16,6 @@ p440 13 (NOTE: Technically in Chapter 9, but only this one concept)
 ## 9. Why do compilers typically allocate space for arguments in the stack, even when they pass them in registers?
 - Saves calls when needed later
 - Sometimes the space required is bigger than memory
-- 
 
 ## 10. List the optimizations that can be made to the subroutine calling sequence in important special cases (e.g., leaf routines).
 - When a subroutine does not need to call on another subroutine it would not need to access the stack or registers
@@ -234,6 +233,3 @@ int main() {
     }
 }
 ```
-
-## 13. What are private types in Ada?
-**Private types in Ada** allow programmers to hide a type's internal representation by placing its definition in the private section of a package. The public section only declares the type and provides operations that other parts of the program can use. This supports data hiding and encapsulation by preventing outside code from directly accessing the type's internal structure.
